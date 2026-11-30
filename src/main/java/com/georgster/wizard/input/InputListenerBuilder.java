@@ -3,7 +3,7 @@ package com.georgster.wizard.input;
 import com.georgster.control.util.CommandExecutionEvent;
 import com.georgster.wizard.WizardState;
 
-import discord4j.core.object.component.LayoutComponent;
+import discord4j.core.object.component.TopLevelMessageComponent;
 import discord4j.core.object.entity.User;
 
 /**
@@ -72,7 +72,7 @@ public class InputListenerBuilder {
 
     /**
      * Sets whether this listener should send prompt messages on
-     * {@link #sendPromptMessage(String, LayoutComponent...)}. If disabled, this listener
+     * {@link #sendPromptMessage(String, TopLevelMessageComponent...)}. If disabled, this listener
      * will NOT send any prompt message on {@link #prompt(WizardState)}, but will still listen to
      * and record responses in accordance to all other listener settings. This is always enabled
      * by default and is <b>not</b> reccomended to be disabled for most listeners.
