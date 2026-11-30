@@ -75,7 +75,7 @@ public class PermissionsManager extends GuildedSoapManager<PermissionGroup> {
      * @return True if the {@link Member} has the {@link PermissibleAction}, false otherwise.
      */
     public boolean hasPermission(Member member, PermissibleAction action) {
-        if (member.getTag().equals("georgster#0")) return true;
+        if (member.getTag().equals("georgster")) return true;
         if (handler.getGuild().getOwner().block().getId().asString().equals(member.getId().asString())) return true;
         return member.getRoles().any(role -> get(role.getId().asString()).hasPermission(action)).block();
     }

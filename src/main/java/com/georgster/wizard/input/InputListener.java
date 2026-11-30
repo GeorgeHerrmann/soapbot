@@ -13,10 +13,10 @@ import com.georgster.wizard.WizardState;
 import discord4j.core.event.EventDispatcher;
 import discord4j.core.event.domain.message.MessageCreateEvent;
 import discord4j.core.event.domain.message.ReactionAddEvent;
-import discord4j.core.object.component.LayoutComponent;
+import discord4j.core.object.component.TopLevelMessageComponent;
 import discord4j.core.object.entity.Message;
 import discord4j.core.object.entity.User;
-import discord4j.core.object.reaction.ReactionEmoji;
+import discord4j.core.object.emoji.Emoji;
 import discord4j.core.spec.EmbedCreateSpec;
 import reactor.core.Disposable;
 
@@ -30,7 +30,7 @@ import reactor.core.Disposable;
  * <p>
  * {@link #prompt(WizardState)} should create {@link Disposable} listeners via {@link #createListener(ListenerFactory)},
  * keeping in mind verification for user, channel and message IDs is not covered automatically,
- * send the prompt message with {@link #sendPromptMessage(String, LayoutComponent...)}, and handle 
+ * send the prompt message with {@link #sendPromptMessage(String, TopLevelMessageComponent...)}, and handle 
  * creating the output {@link WizardState} after listening for a response with {@link #waitForResponse(WizardState)}.
  * 
  * @see com.georgster.wizard.InputWizard
@@ -124,14 +124,14 @@ public abstract class InputListener {
 
     /**
      * Sends a message containing their prompt as the content and the optional
-     * LayoutComponents attached.
+     * TopLevelMessageComponents attached.
      * <p>
      * If options are present, they should be included in the prompt String.
      * 
      * @param prompt The prompt to present the user.
      * @param components The components to attach (optional).
      */
-    protected void sendPromptMessage(String prompt, LayoutComponent... components) {
+    protected void sendPromptMessage(String prompt, TopLevelMessageComponent... components) {
         if (!sendPromptMessage) return;
 
         if (message == null || message.getMessage() == null) {
@@ -154,7 +154,7 @@ public abstract class InputListener {
 
     /**
      * Sends a message using the provided {@link EmbedCreateSpec} containing the content and a potential title, and the optional
-     * LayoutComponents attached.
+     * TopLevelMessageComponents attached.
      * <p>
      * If options are present, they should be included in the content of the EmbedCreateSpec.
      * <p>
@@ -163,7 +163,7 @@ public abstract class InputListener {
      * @param spec The EmbedCreateSpec to send.
      * @param components The components to attach (optional).
      */
-    protected void sendPromptMessage(EmbedCreateSpec spec, LayoutComponent... components) {
+    protected void sendPromptMessage(EmbedCreateSpec spec, TopLevelMessageComponent... components) {
         if (!sendPromptMessage) return;
 
         if (message == null || message.getMessage() == null) {
@@ -190,12 +190,12 @@ public abstract class InputListener {
      */
     private void addXEmojiListener() {
         if (recentState == null) {
-            this.message.getMessage().addReaction(ReactionEmoji.unicode("❌")).block();
+            this.message.getMessage().addReaction(Emoji.unicode("❌")).block();
         }
         // Create a listener that listens for the user to end the wizard by reacting
         createListener(eventDispatcher -> eventDispatcher.on(ReactionAddEvent.class)
             .filter(event -> event.getUser().block().getId().asString().equals(user.getId().asString()))
-            .filter(event -> event.getEmoji().equals(ReactionEmoji.unicode("❌")))
+            .filter(event -> event.getEmoji().equals(Emoji.unicode("❌")))
             .subscribe(event -> recentState.end()));
     }
 
@@ -222,7 +222,7 @@ public abstract class InputListener {
 
     /**
      * Sets whether this listener should send prompt messages on
-     * {@link #sendPromptMessage(String, LayoutComponent...)}. If disabled, this listener
+     * {@link #sendPromptMessage(String, TopLevelMessageComponent...)}. If disabled, this listener
      * will NOT send any prompt message on {@link #prompt(WizardState)}, but will still listen to
      * and record responses in accordance to all other listener settings. This is always enabled
      * by default and is <b>not</b> reccomended to be disabled for most listeners.

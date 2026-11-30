@@ -8,7 +8,7 @@ import com.georgster.wizard.WizardState;
 
 import discord4j.core.event.domain.message.ReactionAddEvent;
 import discord4j.core.event.domain.message.ReactionRemoveEvent;
-import discord4j.core.object.reaction.ReactionEmoji;
+import discord4j.core.object.emoji.Emoji;
 
 /**
  * Sends a message with reaction emojis and records when one is presented.
@@ -44,10 +44,10 @@ public class ReactionListener extends InputListener {
 
         String[] options = inputState.getOptions();
 
-        List<ReactionEmoji> emojis = new ArrayList<>();
+        List<Emoji> emojis = new ArrayList<>();
 
         for (String option : options) {
-            ReactionEmoji emoji = ReactionEmoji.codepoints(option);
+            Emoji emoji = Emoji.codepoints(option);
             emojis.add(emoji);
 
             message.getMessage().addReaction(emoji).block();

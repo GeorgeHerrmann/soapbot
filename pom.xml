@@ -39,11 +39,25 @@
     </repository>
 	</repositories>
 
+  <dependencyManagement>
+    <dependencies>
+      <!-- Align every Jackson artifact on one version. Discord4J 3.3.x pulls 2.22+/2.23 modules and lavaplayer pins
+           2.15.2; openai-gpt3-java needs PropertyNamingStrategy.SNAKE_CASE, removed in 2.20, so stay on 2.19.x -->
+      <dependency>
+        <groupId>com.fasterxml.jackson</groupId>
+        <artifactId>jackson-bom</artifactId>
+        <version>2.19.4</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
   <dependencies>
     <dependency>
       <groupId>com.discord4j</groupId>
       <artifactId>discord4j-core</artifactId>
-      <version>3.2.4</version>
+      <version>3.3.4</version>
     </dependency>
     <dependency>
       <groupId>com.google.code.gson</groupId>
@@ -58,7 +72,7 @@
     <dependency>
       <groupId>dev.lavalink.youtube</groupId>
       <artifactId>v2</artifactId>
-      <version>1.12.0</version>
+      <version>1.18.2</version>
     </dependency>
     <dependency>
       <groupId>org.slf4j</groupId>
@@ -97,7 +111,25 @@
       <version>3.1.2</version>
     </dependency>
 
-  
+    <!-- Discord voice (DAVE) encryption natives: Discord4J only ships 32-bit x86/ARM Linux ones -->
+    <dependency>
+      <groupId>moe.kyokobot.libdave</groupId>
+      <artifactId>natives-win-x86-64</artifactId>
+      <version>0.2.0</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>moe.kyokobot.libdave</groupId>
+      <artifactId>natives-linux-x86-64</artifactId>
+      <version>0.2.0</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>moe.kyokobot.libdave</groupId>
+      <artifactId>natives-darwin</artifactId>
+      <version>0.2.0</version>
+      <scope>runtime</scope>
+    </dependency>
   </dependencies>
 
   <build>

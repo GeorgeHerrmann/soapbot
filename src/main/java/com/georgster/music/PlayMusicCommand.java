@@ -18,7 +18,7 @@ import com.sedmelluq.discord.lavaplayer.player.AudioPlayerManager;
 import discord4j.core.object.VoiceState;
 import discord4j.core.object.command.ApplicationCommandOption;
 import discord4j.core.object.entity.Member;
-import discord4j.core.object.entity.channel.VoiceChannel;
+import discord4j.core.object.entity.channel.AudioChannel;
 import discord4j.discordjson.json.ApplicationCommandOptionData;
 import discord4j.discordjson.json.ApplicationCommandRequest;
 import discord4j.voice.AudioProvider;
@@ -56,7 +56,7 @@ public class PlayMusicCommand implements ParseableCommand {
         if (member != null) {
             final VoiceState voiceState = member.getVoiceState().block();
             if (voiceState != null) { //They must be in a voice channel
-                final VoiceChannel channel = voiceState.getChannel().block();
+                final AudioChannel channel = voiceState.getChannel().block();
                 if (channel != null) { //And that channel must exist
                     logger.append("- Verified Member and Voice Channel, distributing audio to the AudioPlayer and TrackScheduler\n",
                     LogDestination.NONAPI);

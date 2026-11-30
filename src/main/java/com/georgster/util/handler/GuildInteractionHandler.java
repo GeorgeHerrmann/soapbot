@@ -7,7 +7,7 @@ import com.georgster.util.Unwrapper;
 
 import discord4j.core.event.domain.interaction.ApplicationCommandInteractionEvent;
 import discord4j.core.event.domain.interaction.DeferrableInteractionEvent;
-import discord4j.core.object.component.LayoutComponent;
+import discord4j.core.object.component.TopLevelMessageComponent;
 import discord4j.core.object.entity.Guild;
 import discord4j.core.object.entity.Member;
 import discord4j.core.object.entity.Message;
@@ -301,7 +301,7 @@ public final class GuildInteractionHandler extends InteractionHandler {
      * will reply to the event when sending the message instead.
      */
     @Override
-    public Message sendMessage(String text, String title, LayoutComponent... components) {
+    public Message sendMessage(String text, String title, TopLevelMessageComponent... components) {
         Unwrapper<Message> message = new Unwrapper<>();
         EmbedCreateSpec embed = EmbedCreateSpec.builder().color(getColor(MessageFormatting.DEFAULT)).description(text).title(title).build();
         activeCommandInteraction.ifPresentOrElse(interaction -> {
@@ -326,7 +326,7 @@ public final class GuildInteractionHandler extends InteractionHandler {
      * will reply to the event when sending the message instead.
      */
     @Override
-    public Message sendMessage(String text, String title, MessageFormatting format, LayoutComponent... components) {
+    public Message sendMessage(String text, String title, MessageFormatting format, TopLevelMessageComponent... components) {
         Unwrapper<Message> message = new Unwrapper<>();
         EmbedCreateSpec embed = EmbedCreateSpec.builder().color(getColor(format)).description(text).title(title).build();
         activeCommandInteraction.ifPresentOrElse(interaction -> {
@@ -351,7 +351,7 @@ public final class GuildInteractionHandler extends InteractionHandler {
      * will reply to the event when sending the message instead.
      */
     @Override
-    public Message sendMessage(String text, String title, String imageUrl, LayoutComponent... components) {
+    public Message sendMessage(String text, String title, String imageUrl, TopLevelMessageComponent... components) {
         Unwrapper<Message> message = new Unwrapper<>();
         EmbedCreateSpec embed = EmbedCreateSpec.builder().color(getColor(MessageFormatting.DEFAULT)).description(text).title(title).image(imageUrl).build();
         activeCommandInteraction.ifPresentOrElse(interaction -> {
@@ -376,7 +376,7 @@ public final class GuildInteractionHandler extends InteractionHandler {
      * will reply to the event when sending the message instead.
      */
     @Override
-    public Message sendMessage(String text, String title, String imageUrl, MessageFormatting format, LayoutComponent... components) {
+    public Message sendMessage(String text, String title, String imageUrl, MessageFormatting format, TopLevelMessageComponent... components) {
         Unwrapper<Message> message = new Unwrapper<>();
         EmbedCreateSpec embed = EmbedCreateSpec.builder().color(getColor(format)).description(text).title(title).image(imageUrl).build();
         activeCommandInteraction.ifPresentOrElse(interaction -> {
@@ -425,7 +425,7 @@ public final class GuildInteractionHandler extends InteractionHandler {
      * will reply to the event when sending the message instead.
      */
     @Override
-    public Message sendMessage(EmbedCreateSpec spec, LayoutComponent... components) {
+    public Message sendMessage(EmbedCreateSpec spec, TopLevelMessageComponent... components) {
         Unwrapper<Message> message = new Unwrapper<>();
         activeCommandInteraction.ifPresentOrElse(interaction -> {
             if (replyWasDeferred) {

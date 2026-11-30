@@ -11,7 +11,7 @@ import com.georgster.util.Unwrapper;
 import discord4j.common.util.Snowflake;
 import discord4j.core.event.domain.interaction.ComponentInteractionEvent;
 import discord4j.core.object.Embed;
-import discord4j.core.object.component.LayoutComponent;
+import discord4j.core.object.component.TopLevelMessageComponent;
 import discord4j.core.object.entity.Message;
 import discord4j.core.object.entity.channel.MessageChannel;
 import discord4j.core.spec.EmbedCreateSpec;
@@ -217,16 +217,16 @@ public abstract class InteractionHandler {
 
     /**
      * Sends a {@link Message} in this handler's active {@link MessageChannel} with the
-     * provided text, title and default formatting and attaches the provided {@link LayoutComponent LayoutComponents}.
+     * provided text, title and default formatting and attaches the provided {@link TopLevelMessageComponent TopLevelMessageComponents}.
      * <p>
      * SOAP Bot's default formatting wraps the {@code text} and {@code title} in a blue embed.
      * 
      * @param text The {@link Message} content.
      * @param title The {@link Message} title, present at the top of the embed.
-     * @param components The {@link LayoutComponent LayoutComponents} to attach to the {@link Message}.
+     * @param components The {@link TopLevelMessageComponent TopLevelMessageComponents} to attach to the {@link Message}.
      * @return The created {@link Message}.
      */
-    public Message sendMessage(String text, String title, LayoutComponent... components) {
+    public Message sendMessage(String text, String title, TopLevelMessageComponent... components) {
         Unwrapper<Message> message = new Unwrapper<>();
         activeChannel.ifPresent(channel -> message.setObject(InteractionHandler.sendMessage(channel, text, title, getColor(MessageFormatting.DEFAULT), components)));
         return message.getObject();
@@ -234,15 +234,15 @@ public abstract class InteractionHandler {
 
     /**
      * Sends a {@link Message} in this handler's active {@link MessageChannel} with the
-     * provided text, title and formatting and attaches the provided {@link LayoutComponent LayoutComponents}.
+     * provided text, title and formatting and attaches the provided {@link TopLevelMessageComponent TopLevelMessageComponents}.
      * 
      * @param text The {@link Message} content.
      * @param title The {@link Message} title, present at the top of the embed.
-     * @param components The {@link LayoutComponent LayoutComponents} to attach to the {@link Message}.
+     * @param components The {@link TopLevelMessageComponent TopLevelMessageComponents} to attach to the {@link Message}.
      * @param format The {@link MessageFormatting} to use.
      * @return The created {@link Message}.
      */
-    public Message sendMessage(String text, String title, MessageFormatting format, LayoutComponent... components) {
+    public Message sendMessage(String text, String title, MessageFormatting format, TopLevelMessageComponent... components) {
         Unwrapper<Message> message = new Unwrapper<>();
         activeChannel.ifPresent(channel -> message.setObject(InteractionHandler.sendMessage(channel, text, title, getColor(format), components)));
         return message.getObject();
@@ -250,7 +250,7 @@ public abstract class InteractionHandler {
 
     /**
      * Sends a {@link Message} in this handler's active {@link MessageChannel} with the
-     * provided text, title and default formatting and attaches the provided {@link LayoutComponent LayoutComponents}
+     * provided text, title and default formatting and attaches the provided {@link TopLevelMessageComponent TopLevelMessageComponents}
      * and an image of the provided url.
      * <p>
      * SOAP Bot's default formatting wraps the {@code text} and {@code title} in a blue embed.
@@ -258,10 +258,10 @@ public abstract class InteractionHandler {
      * @param text The {@link Message} content.
      * @param title The {@link Message} title, present at the top of the embed.
      * @param imageUrl The url of the image to attach to the {@link Message}.
-     * @param components The {@link LayoutComponent LayoutComponents} to attach to the {@link Message}.
+     * @param components The {@link TopLevelMessageComponent TopLevelMessageComponents} to attach to the {@link Message}.
      * @return The created {@link Message}.
      */
-    public Message sendMessage(String text, String title, String imageUrl, LayoutComponent... components) {
+    public Message sendMessage(String text, String title, String imageUrl, TopLevelMessageComponent... components) {
         Unwrapper<Message> message = new Unwrapper<>();
         activeChannel.ifPresent(channel -> message.setObject(InteractionHandler.sendMessage(channel, text, title, imageUrl, getColor(MessageFormatting.DEFAULT), components)));
         return message.getObject();
@@ -269,17 +269,17 @@ public abstract class InteractionHandler {
 
     /**
      * Sends a {@link Message} in this handler's active {@link MessageChannel} with the
-     * provided text, title and formatting and attaches the provided {@link LayoutComponent LayoutComponents}
+     * provided text, title and formatting and attaches the provided {@link TopLevelMessageComponent TopLevelMessageComponents}
      * and an image of the provided url.
      * 
      * @param text The {@link Message} content.
      * @param title The {@link Message} title, present at the top of the embed.
      * @param imageUrl The url of the image to attach to the {@link Message}.
      * @param format The {@link MessageFormatting} to use.
-     * @param components The {@link LayoutComponent LayoutComponents} to attach to the {@link Message}.
+     * @param components The {@link TopLevelMessageComponent TopLevelMessageComponents} to attach to the {@link Message}.
      * @return The created {@link Message}.
      */
-    public Message sendMessage(String text, String title, String imageUrl, MessageFormatting format, LayoutComponent... components) {
+    public Message sendMessage(String text, String title, String imageUrl, MessageFormatting format, TopLevelMessageComponent... components) {
         Unwrapper<Message> message = new Unwrapper<>();
         activeChannel.ifPresent(channel -> message.setObject(InteractionHandler.sendMessage(channel, text, title, imageUrl, getColor(format), components)));
         return message.getObject();
@@ -298,13 +298,13 @@ public abstract class InteractionHandler {
     }
 
     /**
-     * Sends a {@link Message} in this handler's active {@link MessageChannel} with the provided {@link Embed} and {@link LayoutComponent LayoutComponents}.
+     * Sends a {@link Message} in this handler's active {@link MessageChannel} with the provided {@link Embed} and {@link TopLevelMessageComponent TopLevelMessageComponents}.
      * 
      * @param spec The {@link EmbedCreateSpec} to use.
-     * @param components The {@link LayoutComponent LayoutComponents} to attach to the {@link Message}.
+     * @param components The {@link TopLevelMessageComponent TopLevelMessageComponents} to attach to the {@link Message}.
      * @return The created {@link Message}.
      */
-    public Message sendMessage(EmbedCreateSpec spec, LayoutComponent... components) {
+    public Message sendMessage(EmbedCreateSpec spec, TopLevelMessageComponent... components) {
         Unwrapper<Message> message = new Unwrapper<>();
         activeChannel.ifPresent(channel -> message.setObject(InteractionHandler.sendMessage(channel, spec, components)));
         return message.getObject();
@@ -369,7 +369,7 @@ public abstract class InteractionHandler {
 
     /**
      * Edits the provided {@link Message} with the new provided body {@code text},
-     * {@code title} and default formatting and attaches the provided {@link LayoutComponent LayoutComponents}.
+     * {@code title} and default formatting and attaches the provided {@link TopLevelMessageComponent TopLevelMessageComponents}.
      * <p>
      * If this {@link InteractionHandler} has an {@link #setActiveComponentInteraction(ComponentInteractionEvent) active Component Interaction},
      * it will use the provided {@code msg} to reply to the interaction instead, killing the interaction once complete.
@@ -379,10 +379,10 @@ public abstract class InteractionHandler {
      * @param msg The {@link Message} to edit.
      * @param text The new body text for the {@link Message}.
      * @param title The new {@link Message} title.
-     * @param components The {@link LayoutComponent LayoutComponents} to attach to the {@link Message}.
+     * @param components The {@link TopLevelMessageComponent TopLevelMessageComponents} to attach to the {@link Message}.
      * @return The edited {@link Message}.
      */
-    public Message editMessage(Message msg, String text, String title, LayoutComponent... components) {
+    public Message editMessage(Message msg, String text, String title, TopLevelMessageComponent... components) {
         Color color = msg.getEmbeds().isEmpty() ? Color.BLUE : msg.getEmbeds().get(0).getColor().orElse(Color.BLUE); // Attempts to copy the color if it exists
         EmbedCreateSpec embed = EmbedCreateSpec.builder().color(color).description(text).title(title).build();
 
@@ -421,17 +421,17 @@ public abstract class InteractionHandler {
 
     /**
      * Edits the provided {@link Message} with the new provided {@link EmbedCreateSpec}
-     * and {@link LayoutComponent LayoutComponents}.
+     * and {@link TopLevelMessageComponent TopLevelMessageComponents}.
      * <p>
      * If this {@link InteractionHandler} has an {@link #setActiveComponentInteraction(ComponentInteractionEvent) active Component Interaction},
      * it will use the provided {@code msg} to reply to the interaction instead, killing the interaction once complete.
      * 
      * @param msg The {@link Message} to edit.
      * @param spec The new {@link EmbedCreateSpec} for the {@link Message}.
-     * @param components The {@link LayoutComponent LayoutComponents} to attach to the {@link Message}.
+     * @param components The {@link TopLevelMessageComponent TopLevelMessageComponents} to attach to the {@link Message}.
      * @return The edited {@link Message}.
      */
-    public Message editMessage(Message msg, EmbedCreateSpec spec, LayoutComponent... components) {
+    public Message editMessage(Message msg, EmbedCreateSpec spec, TopLevelMessageComponent... components) {
         Unwrapper<Message> message = new Unwrapper<>();
         activeComponentInteraction.ifPresentOrElse(interaction -> {
             interaction.edit().withEmbeds(spec).withComponents(components).block();
@@ -620,17 +620,17 @@ public abstract class InteractionHandler {
     
     /**
      * Sends a {@link Message} in the provided {@link MessageChannel} with the
-     * provided text, title and default formatting and attaches the provided {@link LayoutComponent LayoutComponents}.
+     * provided text, title and default formatting and attaches the provided {@link TopLevelMessageComponent TopLevelMessageComponents}.
      * <p>
      * SOAP Bot's default formatting wraps the {@code text} and {@code title} in a blue embed.
      * 
      * @param channel The {@link MessageChannel} to send the message in.
      * @param text The {@link Message} content.
      * @param title The {@link Message} title, present at the top of the embed.
-     * @param components The {@link LayoutComponent LayoutComponents} to attach to the {@link Message}.
+     * @param components The {@link TopLevelMessageComponent TopLevelMessageComponents} to attach to the {@link Message}.
      * @return The created {@link Message}.
      */
-    public static Message sendMessage(MessageChannel channel, String text, String title, LayoutComponent... components) {
+    public static Message sendMessage(MessageChannel channel, String text, String title, TopLevelMessageComponent... components) {
         EmbedCreateSpec embed = EmbedCreateSpec.builder().color(Color.BLUE).description(text).title(title).build();
         MessageCreateSpec spec = MessageCreateSpec.create().withEmbeds(embed).withComponents(components);
         return channel.createMessage(spec).block();
@@ -638,16 +638,16 @@ public abstract class InteractionHandler {
 
     /**
      * Sends a {@link Message} in the provided {@link MessageChannel} with the
-     * provided text, title and formatting and attaches the provided {@link LayoutComponent LayoutComponents}.
+     * provided text, title and formatting and attaches the provided {@link TopLevelMessageComponent TopLevelMessageComponents}.
      * 
      * @param channel The {@link MessageChannel} to send the message in.
      * @param text The {@link Message} content.
      * @param title The {@link Message} title, present at the top of the embed.
      * @param color The {@link Color} to use for the embed.
-     * @param components The {@link LayoutComponent LayoutComponents} to attach to the {@link Message}.
+     * @param components The {@link TopLevelMessageComponent TopLevelMessageComponents} to attach to the {@link Message}.
      * @return The created {@link Message}.
      */
-    public static Message sendMessage(MessageChannel channel, String text, String title, Color color, LayoutComponent... components) {
+    public static Message sendMessage(MessageChannel channel, String text, String title, Color color, TopLevelMessageComponent... components) {
         EmbedCreateSpec embed = EmbedCreateSpec.builder().color(color).description(text).title(title).build();
         MessageCreateSpec spec = MessageCreateSpec.create().withEmbeds(embed).withComponents(components);
         return channel.createMessage(spec).block();
@@ -655,7 +655,7 @@ public abstract class InteractionHandler {
 
     /**
      * Sends a {@link Message} in the provided {@link MessageChannel} with the
-     * provided text, title and default formatting and attaches the provided {@link LayoutComponent LayoutComponents}
+     * provided text, title and default formatting and attaches the provided {@link TopLevelMessageComponent TopLevelMessageComponents}
      * and an image of the provided url.
      * <p>
      * SOAP Bot's default formatting wraps the {@code text} and {@code title} in a blue embed.
@@ -664,10 +664,10 @@ public abstract class InteractionHandler {
      * @param text The {@link Message} content.
      * @param title The {@link Message} title, present at the top of the embed.
      * @param imageUrl The url of the image to attach to the {@link Message}.
-     * @param components The {@link LayoutComponent LayoutComponents} to attach to the {@link Message}.
+     * @param components The {@link TopLevelMessageComponent TopLevelMessageComponents} to attach to the {@link Message}.
      * @return The created {@link Message}.
      */
-    public static Message sendMessage(MessageChannel channel, String text, String title, String imageUrl, LayoutComponent... components) {
+    public static Message sendMessage(MessageChannel channel, String text, String title, String imageUrl, TopLevelMessageComponent... components) {
         EmbedCreateSpec embed = EmbedCreateSpec.builder().color(Color.BLUE).description(text).title(title).image(imageUrl).build();
         MessageCreateSpec spec = MessageCreateSpec.create().withEmbeds(embed).withComponents(components);
         return channel.createMessage(spec).block();
@@ -675,7 +675,7 @@ public abstract class InteractionHandler {
 
     /**
      * Sends a {@link Message} in the provided {@link MessageChannel} with the
-     * provided text, title and default formatting and attaches the provided {@link LayoutComponent LayoutComponents}
+     * provided text, title and default formatting and attaches the provided {@link TopLevelMessageComponent TopLevelMessageComponents}
      * and an image of the provided url.
      * <p>
      * SOAP Bot's default formatting wraps the {@code text} and {@code title} in a blue embed.
@@ -685,10 +685,10 @@ public abstract class InteractionHandler {
      * @param title The {@link Message} title, present at the top of the embed.
      * @param imageUrl The url of the image to attach to the {@link Message}.
      * @param color The {@link Color} to use for the embed.
-     * @param components The {@link LayoutComponent LayoutComponents} to attach to the {@link Message}.
+     * @param components The {@link TopLevelMessageComponent TopLevelMessageComponents} to attach to the {@link Message}.
      * @return The created {@link Message}.
      */
-    public static Message sendMessage(MessageChannel channel, String text, String title, String imageUrl, Color color, LayoutComponent... components) {
+    public static Message sendMessage(MessageChannel channel, String text, String title, String imageUrl, Color color, TopLevelMessageComponent... components) {
         EmbedCreateSpec embed = EmbedCreateSpec.builder().color(color).description(text).title(title).image(imageUrl).build();
         MessageCreateSpec spec = MessageCreateSpec.create().withEmbeds(embed).withComponents(components);
         return channel.createMessage(spec).block();
@@ -708,14 +708,14 @@ public abstract class InteractionHandler {
 
     /**
      * Sends a {@link Message} in the provided {@link MessageChannel} with the provided {@link EmbedCreateSpec}
-     * and {@link LayoutComponent LayoutComponents}.
+     * and {@link TopLevelMessageComponent TopLevelMessageComponents}.
      * 
      * @param channel The {@link MessageChannel} to send the message in.
      * @param spec The {@link EmbedCreateSpec} to use.
-     * @param components The {@link LayoutComponent LayoutComponents} to attach to the {@link Message}.
+     * @param components The {@link TopLevelMessageComponent TopLevelMessageComponents} to attach to the {@link Message}.
      * @return The created {@link Message}.
      */
-    public static Message sendMessage(MessageChannel channel, EmbedCreateSpec spec, LayoutComponent... components) {
+    public static Message sendMessage(MessageChannel channel, EmbedCreateSpec spec, TopLevelMessageComponent... components) {
         MessageCreateSpec message = MessageCreateSpec.create().withEmbeds(spec).withComponents(components);
         return channel.createMessage(message).block();
     }
@@ -768,17 +768,17 @@ public abstract class InteractionHandler {
 
     /**
      * Edits the provided {@link Message} with the new provided body {@code text},
-     * {@code title} and default formatting and attaches the provided {@link LayoutComponent LayoutComponents}.
+     * {@code title} and default formatting and attaches the provided {@link TopLevelMessageComponent TopLevelMessageComponents}.
      * <p>
      * SOAP Bot's default formatting wraps the {@code text} and {@code title} in a blue embed.
      * 
      * @param msg The {@link Message} to edit.
      * @param text The new body text for the {@link Message}.
      * @param title The new {@link Message} title.
-     * @param components The {@link LayoutComponent LayoutComponents} to attach to the {@link Message}.
+     * @param components The {@link TopLevelMessageComponent TopLevelMessageComponents} to attach to the {@link Message}.
      * @return The edited {@link Message}.
      */
-    public static Message modifyMessage(Message message, String text, String title, LayoutComponent... components) {
+    public static Message modifyMessage(Message message, String text, String title, TopLevelMessageComponent... components) {
         Color color = message.getEmbeds().isEmpty() ? Color.BLUE : message.getEmbeds().get(0).getColor().orElse(Color.BLUE); // Attempts to copy the color if it exists
 
         EmbedCreateSpec embed = EmbedCreateSpec.builder().color(color).description(text).title(title).build();
@@ -798,14 +798,14 @@ public abstract class InteractionHandler {
 
     /**
      * Edits the provided {@link Message} with the new provided {@link EmbedCreateSpec}
-     * and {@link LayoutComponent LayoutComponents}.
+     * and {@link TopLevelMessageComponent TopLevelMessageComponents}.
      * 
      * @param message The {@link Message} to edit.
      * @param spec The {@link EmbedCreateSpec} to use.
-     * @param components The {@link LayoutComponent LayoutComponents} to attach to the {@link Message}.
+     * @param components The {@link TopLevelMessageComponent TopLevelMessageComponents} to attach to the {@link Message}.
      * @return The edited {@link Message}.
      */
-    public static Message modifyMessage(Message message, EmbedCreateSpec spec, LayoutComponent... components) {
+    public static Message modifyMessage(Message message, EmbedCreateSpec spec, TopLevelMessageComponent... components) {
         return message.edit().withEmbeds(spec).withComponents(components).block();
     }
 

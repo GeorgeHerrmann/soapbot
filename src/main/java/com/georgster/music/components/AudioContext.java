@@ -12,10 +12,11 @@ import com.sedmelluq.discord.lavaplayer.track.playback.NonAllocatingAudioFrameBu
 
 import dev.lavalink.youtube.YoutubeAudioSourceManager;
 import dev.lavalink.youtube.clients.AndroidMusicWithThumbnail;
+import dev.lavalink.youtube.clients.AndroidVrWithThumbnail;
 import dev.lavalink.youtube.clients.IosWithThumbnail;
 import dev.lavalink.youtube.clients.MWebWithThumbnail;
 import dev.lavalink.youtube.clients.MusicWithThumbnail;
-import dev.lavalink.youtube.clients.TvHtml5EmbeddedWithThumbnail;
+import dev.lavalink.youtube.clients.TvHtml5SimplyWithThumbnail;
 import dev.lavalink.youtube.clients.WebWithThumbnail;
 import dev.lavalink.youtube.clients.skeleton.Client;
 import discord4j.voice.AudioProvider;
@@ -25,7 +26,7 @@ import discord4j.voice.AudioProvider;
  * {@code Guild}. Each {@code SoapClient} has its own {@link AudioContext}.
  */
 public final class AudioContext {
-    private static final YoutubeAudioSourceManager youtubeSourceManager = new YoutubeAudioSourceManager(/*allowSearch:*/ true, new Client[] { new MusicWithThumbnail(), new MWebWithThumbnail(), new WebWithThumbnail(), new AndroidMusicWithThumbnail(), new IosWithThumbnail(), new TvHtml5EmbeddedWithThumbnail() });
+    private static final YoutubeAudioSourceManager youtubeSourceManager = new YoutubeAudioSourceManager(/*allowSearch:*/ true, new Client[] { new MusicWithThumbnail(), new AndroidVrWithThumbnail(), new MWebWithThumbnail(), new WebWithThumbnail(), new AndroidMusicWithThumbnail(), new IosWithThumbnail(), new TvHtml5SimplyWithThumbnail() });
 
     private static boolean singletonInit = false; // This is a flag that indicates whether the OAuth2 token has been enabled
 
