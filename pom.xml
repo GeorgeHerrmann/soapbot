@@ -41,11 +41,12 @@
 
   <dependencyManagement>
     <dependencies>
-      <!-- Discord4J 3.3.x needs Jackson 2.22+; lavaplayer pins 2.15.2, so align every Jackson artifact on one version -->
+      <!-- Align every Jackson artifact on one version. Discord4J 3.3.x pulls 2.22+/2.23 modules and lavaplayer pins
+           2.15.2; openai-gpt3-java needs PropertyNamingStrategy.SNAKE_CASE, removed in 2.20, so stay on 2.19.x -->
       <dependency>
         <groupId>com.fasterxml.jackson</groupId>
         <artifactId>jackson-bom</artifactId>
-        <version>2.23.0</version>
+        <version>2.19.4</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -71,7 +72,7 @@
     <dependency>
       <groupId>dev.lavalink.youtube</groupId>
       <artifactId>v2</artifactId>
-      <version>1.12.0</version>
+      <version>1.18.2</version>
     </dependency>
     <dependency>
       <groupId>org.slf4j</groupId>
